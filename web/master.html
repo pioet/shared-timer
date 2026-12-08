@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master — Shared Timer</title>
+  <title>Master — CastTimer</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <a href="/" class="brand"><span class="brand-mark"></span>Shared Timer</a>
+        <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M9.5 3h5M12 13V8.5M12 13l3.2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CastTimer</a>
         <span class="role-tag">Master</span>
       </div>
       <div class="topbar-right">
@@ -59,8 +60,8 @@
         </div>
 
         <div class="stage-meta">
-          <span id="meta-duration">05:00</span>
-          <span id="meta-reminders">Remind: 1m</span>
+          <span id="meta-duration">Duration: 05:00</span>
+          <span id="meta-reminders">Remind at: 1m left</span>
           <span id="meta-observers">0 watching</span>
         </div>
 
@@ -73,13 +74,9 @@
       <!-- Settings panel: visible ONLY in READY (initial/reset) state -->
       <section id="settings-panel" class="panel" style="margin-top: 20px;">
         <div class="form-row">
-          <div class="field" style="max-width: 100px; min-width: 80px;">
-            <label class="label" for="set-min">Min</label>
-            <input id="set-min" class="input mono" type="number" min="0" max="1440" value="5">
-          </div>
-          <div class="field" style="max-width: 100px; min-width: 80px;">
-            <label class="label" for="set-sec">Sec</label>
-            <input id="set-sec" class="input mono" type="number" min="0" max="59" value="0">
+          <div class="field" style="max-width: 150px; min-width: 120px;">
+            <label class="label" for="set-sec">Duration (sec)</label>
+            <input id="set-sec" class="input mono" type="number" min="1" max="86400" value="300">
           </div>
           <div>
             <button id="apply-duration-btn" class="btn" type="button" style="height: 36px;">Apply</button>
@@ -95,13 +92,9 @@
 
         <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
           <div class="form-row">
-            <div class="field" style="max-width: 100px; min-width: 80px;">
-              <label class="label" for="rem-min">Remind Min</label>
-              <input id="rem-min" class="input mono" type="number" min="0" max="1440" value="1">
-            </div>
-            <div class="field" style="max-width: 100px; min-width: 80px;">
-              <label class="label" for="rem-sec">Remind Sec</label>
-              <input id="rem-sec" class="input mono" type="number" min="0" max="59" value="0">
+            <div class="field" style="max-width: 170px; min-width: 130px;">
+              <label class="label" for="rem-sec">Remind at (sec left)</label>
+              <input id="rem-sec" class="input mono" type="number" min="1" max="86399" value="60">
             </div>
             <div>
               <button id="add-rem-btn" class="btn" type="button" style="height: 36px;">Add</button>

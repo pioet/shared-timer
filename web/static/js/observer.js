@@ -170,10 +170,10 @@ function renderConnection() {
 function renderMeta() {
   if (!currentState) return;
   titleEl.textContent = currentState.name;
-  metaDuration.textContent = formatTimeMs(currentState.durationMs);
+  metaDuration.textContent = `Duration: ${formatTimeMs(currentState.durationMs)}`;
   metaReminders.textContent =
     currentState.reminders && currentState.reminders.length > 0
-      ? `Remind: ${currentState.reminders.map(formatDurationShort).join(', ')}`
+      ? `Remind at: ${currentState.reminders.map((ms) => `${formatDurationShort(ms)} left`).join(', ')}`
       : 'No reminders';
 }
 

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'shared-timer-v2';
+const CACHE_NAME = 'casttimer-v5';
 
 const PRECACHE_URLS = [
   '/',
   '/m/_shell',
   '/o/_shell',
+  '/static/favicon.svg',
   '/static/css/style.css',
   '/static/js/timer-core.js',
   '/static/js/audio.js',

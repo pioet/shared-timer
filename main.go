@@ -38,7 +38,7 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("Shared Timer listening on http://localhost%s (addr=%s)", formatLocalHint(*addr), *addr)
+		log.Printf("CastTimer listening on http://localhost%s (addr=%s)", formatLocalHint(*addr), *addr)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("server error: %v", err)
 		}

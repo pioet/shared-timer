@@ -19,9 +19,8 @@ registerServiceWorker();
 
 const form = document.getElementById('create-form');
 const nameInput = document.getElementById('timer-name');
-const minInput = document.getElementById('duration-min');
 const secInput = document.getElementById('duration-sec');
-const remInput = document.getElementById('reminder-min');
+const remInput = document.getElementById('reminder-sec');
 const publicCheckbox = document.getElementById('is-public');
 const createBtn = document.getElementById('create-btn');
 
@@ -36,8 +35,7 @@ const myTimersList = document.getElementById('my-timers-list');
 // Presets
 document.querySelectorAll('.preset-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    minInput.value = btn.dataset.min;
-    secInput.value = '0';
+    secInput.value = btn.dataset.sec;
     remInput.value = btn.dataset.rem;
   });
 });
@@ -48,13 +46,12 @@ form.addEventListener('submit', async (ev) => {
   createBtn.disabled = true;
 
   const name = nameInput.value.trim() || 'Untitled Timer';
-  const mins = Math.max(0, Number(minInput.value) || 0);
-  const secs = Math.max(0, Number(secInput.value) || 0);
-  const durationMs = Math.max(1000, Math.round((mins * 60 + secs) * 1000));
+  const secs = Math.max(1, Math.round(Number(secInput.value) || 0));
+  const durationMs = secs * 1000;
 
-  const remMin = Number(remInput.value);
-  const reminders = Number.isFinite(remMin) && remMin > 0 && remMin * 60000 < durationMs
-    ? [Math.round(remMin * 60000)]
+  const remSec = Math.round(Number(remInput.value));
+  const reminders = Number.isFinite(remSec) && remSec > 0 && remSec * 1000 < durationMs
+    ? [remSec * 1000]
     : [];
   const isPublic = publicCheckbox.checked;
 

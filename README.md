@@ -1,4 +1,6 @@
-# Shared Timer — 实时共享计时器
+# CastTimer — 实时共享计时器
+
+*Local precision. Shared everywhere.*
 
 轻量级、零外部依赖的实时共享 Web 计时器，适用于课堂汇报、学术答辩、会议演讲与比赛计时场景。
 

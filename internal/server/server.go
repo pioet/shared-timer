@@ -37,6 +37,7 @@ func New(h *hub.Hub, webFS fs.FS) *Server {
 	mux.HandleFunc("/api/timers", s.handleTimersCollection)
 	mux.HandleFunc("/api/timers/", s.handleTimerItem)
 	mux.HandleFunc("/sw.js", s.handleServiceWorker)
+	mux.HandleFunc("/favicon.ico", s.handleFavicon)
 	mux.HandleFunc("/static/", s.handleStatic)
 	mux.HandleFunc("/m/", s.handleMasterPage)
 	mux.HandleFunc("/o/", s.handleObserverPage)
@@ -322,6 +323,21 @@ func (s *Server) handleServiceWorker(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("Service-Worker-Allowed", "/")
+	_, _ = w.Write(data)
+}
+
+func (s *Server) handleFavicon(w http.ResponseWriter, r *http.Request) {
+	if s.webFS == nil {
+		http.NotFound(w, r)
+		return
+	}
+	data, err := fs.ReadFile(s.webFS, "static/favicon.svg")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "image/svg+xml")
+	w.Header().Set("Cache-Control", "public, max-age=86400")
 	_, _ = w.Write(data)
 }
 

@@ -72,10 +72,8 @@ const btnPrimary = document.getElementById('btn-primary');
 const btnReset = document.getElementById('btn-reset');
 
 const settingsPanel = document.getElementById('settings-panel');
-const setMinInput = document.getElementById('set-min');
 const setSecInput = document.getElementById('set-sec');
 const applyDurationBtn = document.getElementById('apply-duration-btn');
-const remMinInput = document.getElementById('rem-min');
 const remSecInput = document.getElementById('rem-sec');
 const addRemBtn = document.getElementById('add-rem-btn');
 const reminderChipsEl = document.getElementById('reminder-chips');
@@ -221,28 +219,24 @@ nameInput.addEventListener('keydown', (ev) => {
 
 // Duration editor (only active in READY state)
 applyDurationBtn.addEventListener('click', () => {
-  const m = Math.max(0, Number(setMinInput.value) || 0);
-  const s = Math.max(0, Number(setSecInput.value) || 0);
-  const ms = Math.max(1000, Math.round((m * 60 + s) * 1000));
-  timer.configure({ durationMs: ms });
+  const s = Math.max(1, Math.round(Number(setSecInput.value) || 0));
+  timer.configure({ durationMs: s * 1000 });
 });
 
 document.querySelectorAll('.duration-preset').forEach((btn) => {
   btn.addEventListener('click', () => {
     const sec = Number(btn.dataset.sec) || 300;
-    setMinInput.value = String(Math.floor(sec / 60));
-    setSecInput.value = String(sec % 60);
+    setSecInput.value = String(sec);
     timer.configure({ durationMs: sec * 1000 });
   });
 });
 
 // Reminder editor (only active in READY state)
 addRemBtn.addEventListener('click', () => {
-  const m = Math.max(0, Number(remMinInput.value) || 0);
-  const s = Math.max(0, Number(remSecInput.value) || 0);
-  const ms = Math.round((m * 60 + s) * 1000);
+  const s = Math.round(Number(remSecInput.value) || 0);
+  const ms = s * 1000;
   if (ms <= 0 || ms >= timer.durationMs) {
-    showToast('Reminder must be between 0 and duration');
+    showToast('Reminder must be between 1s and total duration');
     return;
   }
   timer.configure({ reminders: [...timer.reminders, ms] });
@@ -332,23 +326,22 @@ function renderSettings() {
     nameInput.value = timer.name;
   }
   const totalSec = Math.round(timer.durationMs / 1000);
-  if (document.activeElement !== setMinInput && document.activeElement !== setSecInput) {
-    setMinInput.value = String(Math.floor(totalSec / 60));
-    setSecInput.value = String(totalSec % 60);
+  if (document.activeElement !== setSecInput) {
+    setSecInput.value = String(totalSec);
   }
   publicToggle.checked = timer.isPublic;
 
-  metaDuration.textContent = formatTimeMs(timer.durationMs);
+  metaDuration.textContent = `Duration: ${formatTimeMs(timer.durationMs)}`;
   metaReminders.textContent =
     timer.reminders.length > 0
-      ? `Remind: ${timer.reminders.map(formatDurationShort).join(', ')}`
+      ? `Remind at: ${timer.reminders.map((ms) => `${formatDurationShort(ms)} left`).join(', ')}`
       : 'No reminders';
 
   reminderChipsEl.innerHTML = timer.reminders
     .map(
       (ms) => `
         <span class="chip">
-          ${escapeHtml(formatDurationShort(ms))}
+          ${escapeHtml(formatDurationShort(ms))} left
           <button type="button" class="chip-remove" data-rem-ms="${ms}" aria-label="Remove">&times;</button>
         </span>
       `

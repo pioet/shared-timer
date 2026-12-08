@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shared Timer</title>
+  <title>CastTimer</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <a href="/" class="brand"><span class="brand-mark"></span>Shared Timer</a>
+        <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M9.5 3h5M12 13V8.5M12 13l3.2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CastTimer</a>
+        <span class="brand-slogan">Local precision. Shared everywhere.</span>
       </div>
       <div class="topbar-right">
         <span id="lobby-conn-badge" class="badge" data-conn-status="OFFLINE">
@@ -29,17 +31,13 @@
               <label class="label" for="timer-name">Name</label>
               <input id="timer-name" class="input" type="text" maxlength="80" placeholder="Timer name" autocomplete="off">
             </div>
-            <div class="field" style="max-width: 96px; min-width: 80px;">
-              <label class="label" for="duration-min">Min</label>
-              <input id="duration-min" class="input mono" type="number" min="0" max="1440" value="5">
+            <div class="field" style="max-width: 150px; min-width: 120px;">
+              <label class="label" for="duration-sec">Duration (sec)</label>
+              <input id="duration-sec" class="input mono" type="number" min="1" max="86400" value="300">
             </div>
-            <div class="field" style="max-width: 96px; min-width: 80px;">
-              <label class="label" for="duration-sec">Sec</label>
-              <input id="duration-sec" class="input mono" type="number" min="0" max="59" value="0">
-            </div>
-            <div class="field" style="max-width: 110px; min-width: 96px;">
-              <label class="label" for="reminder-min">Remind (m)</label>
-              <input id="reminder-min" class="input mono" type="number" min="0" max="1440" step="0.5" value="1">
+            <div class="field" style="max-width: 170px; min-width: 130px;">
+              <label class="label" for="reminder-sec">Remind at (sec left)</label>
+              <input id="reminder-sec" class="input mono" type="number" min="0" max="86399" value="60">
             </div>
             <div>
               <button id="create-btn" class="btn btn-primary" type="submit" style="height: 36px;">Create</button>
@@ -48,10 +46,10 @@
 
           <div class="preset-row" style="margin-top: 12px; align-items: center; justify-content: space-between;">
             <div class="preset-row" style="margin-top: 0;">
-              <button type="button" class="btn btn-sm preset-btn" data-min="3" data-rem="1">3m</button>
-              <button type="button" class="btn btn-sm preset-btn" data-min="5" data-rem="1">5m</button>
-              <button type="button" class="btn btn-sm preset-btn" data-min="10" data-rem="2">10m</button>
-              <button type="button" class="btn btn-sm preset-btn" data-min="15" data-rem="3">15m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sec="180" data-rem="60">3m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sec="300" data-rem="60">5m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sec="600" data-rem="120">10m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sec="900" data-rem="180">15m</button>
             </div>
             <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-muted); cursor: pointer;">
               <input id="is-public" type="checkbox" checked>
