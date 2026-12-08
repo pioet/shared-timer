@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casttimer-v5';
+const CACHE_NAME = 'casttimer-v7';
 
 const PRECACHE_URLS = [
   '/',

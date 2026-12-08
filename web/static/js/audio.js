@@ -3,7 +3,7 @@
  *
  * Synthesizes crisp, zero-dependency tones for:
  *   - Start: ascending harmonic chime
- *   - Reminder: short crisp double-pip
+ *   - Reminder: clear, musical 3-chime bell alert
  *   - Overtime: continuous rhythmic alarm until explicitly stopped
  *
  * Only reports blocked=true when an actual playback attempt fails to resume
@@ -141,7 +141,7 @@ export class AudioEngine {
     return true;
   }
 
-  _playTone(freq, startOffset, duration, type = 'sine', gainScale = 1.0) {
+  _playTone(freq, startOffset, duration, type = 'sine', gainScale = 1.0, sustain = 0) {
     const ctx = this._ctx;
     if (!ctx) return;
 
@@ -152,9 +152,15 @@ export class AudioEngine {
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
 
-    const peak = Math.min(0.85, this._volume * gainScale);
+    const peak = Math.min(0.95, this._volume * gainScale);
+    const attack = 0.012;
+    const sustainEnd = Math.min(duration - 0.01, attack + Math.max(0, sustain));
+
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + attack);
+    if (sustain > 0 && sustainEnd > attack) {
+      gain.gain.setValueAtTime(Math.max(0.0002, peak), now + sustainEnd);
+    }
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
@@ -175,12 +181,20 @@ export class AudioEngine {
   }
 
   /**
-   * Short crisp reminder notification (double pip).
+   * Clear, musical reminder chime (3 resonant bell-like chimes).
    */
   playReminder() {
     return this._withRunningContext(() => {
-      this._playTone(880, 0.0, 0.11, 'sine', 0.7); // A5
-      this._playTone(880, 0.16, 0.14, 'sine', 0.7); // A5
+      const repeats = 5;
+      const step = 0.26;
+      for (let i = 0; i < repeats; i++) {
+        const offset = i * step;
+        const isLast = i === repeats - 1;
+        const dur = isLast ? 0.38 : 0.22;
+        // Warm triangle fundamental + bright octave sine harmonic for clear, pleasant bell timbre
+        this._playTone(1046.5, offset, dur, 'triangle', 0.65, 0.045); // C6
+        this._playTone(2093.0, offset, dur * 0.85, 'sine', 0.28, 0.03); // C7
+      }
     });
   }
 
