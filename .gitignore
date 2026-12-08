@@ -1,0 +1,4 @@
+dist/
+shared-timer
+shared-timer-*
+.DS_Store

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Timer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand"><span class="brand-mark"></span>Shared Timer</a>
+      </div>
+      <div class="topbar-right">
+        <span id="lobby-conn-badge" class="badge" data-conn-status="OFFLINE">
+          <span class="badge-dot"></span>
+          <span id="lobby-conn-text">CONNECTING</span>
+        </span>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Dark</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="create-card">
+        <form id="create-form">
+          <div class="form-row">
+            <div class="field" style="flex: 2; min-width: 200px;">
+              <label class="label" for="timer-name">Name</label>
+              <input id="timer-name" class="input" type="text" maxlength="80" placeholder="Timer name" autocomplete="off">
+            </div>
+            <div class="field" style="max-width: 96px; min-width: 80px;">
+              <label class="label" for="duration-min">Min</label>
+              <input id="duration-min" class="input mono" type="number" min="0" max="1440" value="5">
+            </div>
+            <div class="field" style="max-width: 96px; min-width: 80px;">
+              <label class="label" for="duration-sec">Sec</label>
+              <input id="duration-sec" class="input mono" type="number" min="0" max="59" value="0">
+            </div>
+            <div class="field" style="max-width: 110px; min-width: 96px;">
+              <label class="label" for="reminder-min">Remind (m)</label>
+              <input id="reminder-min" class="input mono" type="number" min="0" max="1440" step="0.5" value="1">
+            </div>
+            <div>
+              <button id="create-btn" class="btn btn-primary" type="submit" style="height: 36px;">Create</button>
+            </div>
+          </div>
+
+          <div class="preset-row" style="margin-top: 12px; align-items: center; justify-content: space-between;">
+            <div class="preset-row" style="margin-top: 0;">
+              <button type="button" class="btn btn-sm preset-btn" data-min="3" data-rem="1">3m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-min="5" data-rem="1">5m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-min="10" data-rem="2">10m</button>
+              <button type="button" class="btn btn-sm preset-btn" data-min="15" data-rem="3">15m</button>
+            </div>
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-muted); cursor: pointer;">
+              <input id="is-public" type="checkbox" checked>
+              Public
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section id="my-timers-section" style="margin-bottom: 28px;" hidden>
+        <div class="section-header">
+          <h2 class="h2" style="margin: 0;">My Timers</h2>
+        </div>
+        <div id="my-timers-list" class="chip-list" style="margin-top: 0;"></div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2 class="h2" style="margin: 0;">Public Timers</h2>
+          <span id="public-count" class="mono muted" style="font-size: 12px;">0</span>
+        </div>
+        <div id="public-timers-grid" class="timer-grid"></div>
+        <div id="public-empty" class="empty-state">No public timers.</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/home.js"></script>
+</body>
+</html>

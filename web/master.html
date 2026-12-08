@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master — Shared Timer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand"><span class="brand-mark"></span>Shared Timer</a>
+        <span class="role-tag">Master</span>
+      </div>
+      <div class="topbar-right">
+        <button id="copy-observer-btn" class="btn btn-sm" type="button">Copy Observer Link</button>
+        <button id="copy-master-btn" class="btn btn-sm" type="button">Copy Master Link</button>
+        <button id="fullscreen-btn" class="btn btn-sm" type="button">Fullscreen</button>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Dark</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div id="auth-error-banner" class="banner banner-danger" hidden>
+        <span id="auth-error-text">Invalid Master token.</span>
+        <a id="fallback-observer-link" class="btn btn-sm" href="/">Observer View</a>
+      </div>
+
+      <div id="offline-banner" class="banner banner-warning" hidden>
+        <span>Offline — running locally.</span>
+      </div>
+
+      <div id="audio-blocked-banner" class="banner banner-warning" hidden>
+        <span>Audio blocked by browser.</span>
+        <button id="unlock-audio-btn" class="btn btn-sm btn-primary" type="button">Enable Audio</button>
+      </div>
+
+      <section id="timer-stage" class="timer-stage" data-phase="normal">
+        <div class="stage-header">
+          <div style="flex: 1; min-width: 200px;">
+            <input id="timer-name-input" class="timer-title-input" type="text" maxlength="80" aria-label="Timer Name" value="Untitled Timer">
+          </div>
+          <div class="badge-row">
+            <span id="timer-status-badge" class="badge" data-timer-status="READY">READY</span>
+            <span id="conn-status-badge" class="badge" data-conn-status="OFFLINE">
+              <span class="badge-dot"></span>
+              <span id="conn-status-text">CONNECTING</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="digits-wrap">
+          <div id="timer-digits" class="timer-digits">05:00</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="stage-meta">
+          <span id="meta-duration">05:00</span>
+          <span id="meta-reminders">Remind: 1m</span>
+          <span id="meta-observers">0 watching</span>
+        </div>
+
+        <div class="controls-bar">
+          <button id="btn-primary" class="btn btn-primary btn-lg" type="button">Start</button>
+          <button id="btn-reset" class="btn btn-lg" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- Settings panel: visible ONLY in READY (initial/reset) state -->
+      <section id="settings-panel" class="panel" style="margin-top: 20px;">
+        <div class="form-row">
+          <div class="field" style="max-width: 100px; min-width: 80px;">
+            <label class="label" for="set-min">Min</label>
+            <input id="set-min" class="input mono" type="number" min="0" max="1440" value="5">
+          </div>
+          <div class="field" style="max-width: 100px; min-width: 80px;">
+            <label class="label" for="set-sec">Sec</label>
+            <input id="set-sec" class="input mono" type="number" min="0" max="59" value="0">
+          </div>
+          <div>
+            <button id="apply-duration-btn" class="btn" type="button" style="height: 36px;">Apply</button>
+          </div>
+          <div class="preset-row" style="margin-top: 0; margin-left: auto;">
+            <button type="button" class="btn btn-sm duration-preset" data-sec="60">1m</button>
+            <button type="button" class="btn btn-sm duration-preset" data-sec="180">3m</button>
+            <button type="button" class="btn btn-sm duration-preset" data-sec="300">5m</button>
+            <button type="button" class="btn btn-sm duration-preset" data-sec="600">10m</button>
+            <button type="button" class="btn btn-sm duration-preset" data-sec="900">15m</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <div class="form-row">
+            <div class="field" style="max-width: 100px; min-width: 80px;">
+              <label class="label" for="rem-min">Remind Min</label>
+              <input id="rem-min" class="input mono" type="number" min="0" max="1440" value="1">
+            </div>
+            <div class="field" style="max-width: 100px; min-width: 80px;">
+              <label class="label" for="rem-sec">Remind Sec</label>
+              <input id="rem-sec" class="input mono" type="number" min="0" max="59" value="0">
+            </div>
+            <div>
+              <button id="add-rem-btn" class="btn" type="button" style="height: 36px;">Add</button>
+            </div>
+            <div id="reminder-chips" class="chip-list" style="margin-top: 0; margin-left: auto; align-items: center;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-muted); cursor: pointer;">
+            <input id="public-toggle" type="checkbox" checked>
+            Public
+          </label>
+          <button id="delete-timer-btn" class="btn btn-sm btn-danger" type="button">Delete</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/master.js"></script>
+</body>
+</html>

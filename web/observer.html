@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observer — Shared Timer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand"><span class="brand-mark"></span>Shared Timer</a>
+        <span class="role-tag">Observer</span>
+      </div>
+      <div class="topbar-right">
+        <button id="fullscreen-btn" class="btn btn-sm" type="button">Fullscreen</button>
+        <button id="theme-toggle" class="btn btn-sm" type="button">Dark</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div id="not-found-banner" class="banner banner-warning" hidden>
+        <span>Waiting for Master…</span>
+        <a class="btn btn-sm" href="/">Home</a>
+      </div>
+
+      <div id="deleted-banner" class="banner banner-danger" hidden>
+        <span>Timer deleted.</span>
+        <a class="btn btn-sm" href="/">Home</a>
+      </div>
+
+      <div id="estimated-banner" class="banner banner-warning" hidden>
+        <span id="estimated-text">Connection stale — estimated time.</span>
+      </div>
+
+      <section id="timer-stage" class="timer-stage" data-phase="normal">
+        <div class="stage-header">
+          <h1 id="timer-title" class="timer-title">Connecting…</h1>
+          <div class="badge-row">
+            <span id="timer-status-badge" class="badge" data-timer-status="READY">READY</span>
+            <span id="conn-status-badge" class="badge" data-conn-status="OFFLINE">
+              <span class="badge-dot"></span>
+              <span id="conn-status-text">CONNECTING</span>
+            </span>
+            <span id="estimated-badge" class="badge badge-estimated" hidden>ESTIMATED</span>
+          </div>
+        </div>
+
+        <div class="digits-wrap">
+          <div id="timer-digits" class="timer-digits">--:--</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="stage-meta">
+          <span id="meta-duration">--:--</span>
+          <span id="meta-reminders">—</span>
+          <span id="meta-last-sync">Synced: —</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/observer.js"></script>
+</body>
+</html>

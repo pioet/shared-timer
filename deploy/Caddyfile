@@ -1,0 +1,6 @@
+# Replace timer.example.com with your domain.
+# Caddy automatically provisions HTTPS certificates and proxies WebSockets.
+timer.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}

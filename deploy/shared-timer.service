@@ -1,0 +1,24 @@
+[Unit]
+Description=Shared Timer — Real-time Master/Observer Countdown Server
+Documentation=https://github.com/your-username/shared-timer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+Environment=ADDR=127.0.0.1:8080
+ExecStart=/usr/local/bin/shared-timer -addr 127.0.0.1:8080
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
