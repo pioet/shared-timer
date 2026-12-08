@@ -160,6 +160,7 @@ make dev    # 本地运行（go run . -addr :8080）
 make build  # 编译单一可执行文件 ./shared-timer
 make run    # 编译并运行（支持 ADDR=:9090 覆盖端口）
 make test   # 运行 Go (-race) 与前端 TimerCore 测试
+make update # 在服务器上拉取最新代码、编译安装并重启 systemd 服务
 make clean  # 清理编译产物
 ```
 
@@ -193,12 +194,10 @@ sudo systemctl enable --now shared-timer
 
 > 模板默认以 `www-data` 用户运行并监听 `127.0.0.1:8080`。若系统没有 `www-data` 用户，可将 unit 文件中的 `User`/`Group` 修改为 `nobody` 或自定义用户。
 
-后续更新代码只需在服务器执行：
+后续更新代码只需在服务器项目目录执行一条命令：
 
 ```bash
-git pull && make build
-sudo install -m 0755 ./shared-timer /usr/local/bin/shared-timer
-sudo systemctl restart shared-timer
+make update
 ```
 
 ### 3. 配置 HTTPS 与 WebSocket 反向代理（Caddy / Nginx）

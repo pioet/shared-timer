@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shared-timer-v1';
+const CACHE_NAME = 'shared-timer-v2';
 
 const PRECACHE_URLS = [
   '/',
